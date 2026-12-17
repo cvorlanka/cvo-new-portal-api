@@ -26,6 +26,8 @@ class FrameSearchController extends Controller
             'email' => ['required', 'email', 'max:255'],
         ]);
 
+        $validated['email'] = strtolower($validated['email']);
+
         try {
             $territories = DB::connection(self::CONNECTION)
                 ->table('territory_access as ta')
@@ -58,6 +60,8 @@ class FrameSearchController extends Controller
             'search' => ['required', 'string', 'max:100'],
             'period' => ['required', 'integer', 'min:1'],
         ]);
+
+        $validated['search'] = strtoupper($validated['search']);
 
         try {
             $results = DB::connection(self::CONNECTION)->select(
